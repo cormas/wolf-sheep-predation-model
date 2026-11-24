@@ -68,8 +68,30 @@ WSPModel class >> prefix [
 WSPModel >> amountOfGrass [
 	"The number of patches with grass"
 
-	<probeNamed: 'Grass' color: '00AA00'>
+	<probe>
 	^ self cells count: [ :each | each hasGrass ]
+]
+
+{ #category : 'charts' }
+WSPModel >> chartPopulations [
+	"How do the wolves, the sheep and the grass rise and fall together?"
+
+	<chart>
+	^ CMChart new
+		  title: 'Populations';
+		  add: (CMLineSeries new x: #currentTimeStep y: #numberOfWolves;
+				   label: 'Wolves';
+				   color: Color red;
+				   yourself);
+		  add: (CMLineSeries new x: #currentTimeStep y: #numberOfSheep;
+				   label: 'Sheep';
+				   color: Color blue;
+				   yourself);
+		  add: (CMLineSeries new x: #currentTimeStep y: #amountOfGrass;
+				   label: 'Patches with grass';
+				   color: (Color fromHexString: '00AA00');
+				   yourself);
+		  yourself
 ]
 
 { #category : 'init' }
@@ -174,14 +196,14 @@ WSPModel >> numberOfRows: anInteger [
 { #category : 'probes' }
 WSPModel >> numberOfSheep [
 
-	<probeNamed: 'Sheep' color: '0000FF'>
+	<probe>
 	^ (self @@ WSPSheep) size
 ]
 
 { #category : 'probes' }
 WSPModel >> numberOfWolves [
 
-	<probeNamed: 'Wolves' color: 'FF0000'>
+	<probe>
 	^ (self @@ WSPWolf) size
 ]
 
