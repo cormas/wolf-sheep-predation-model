@@ -288,8 +288,8 @@ WSPModel >> stepSheepWolves [
 	"All sheep act, then all wolves, each in a random order"
 
 	<control>
-	(self @@? WSPSheep) do: [ :each | each step ].
-	(self @@? WSPWolf) do: [ :each | each step ]
+	self askAll: WSPSheep toDo: [ :each | each step ].
+	self askAll: WSPWolf toDo: [ :each | each step ]
 ]
 
 { #category : 'control' }
@@ -297,9 +297,9 @@ WSPModel >> stepSheepWolvesCrowding [
 	"All sheep act, avoiding occupied patches, then all wolves, each in a random order"
 
 	<control>
-	(self @@? WSPSheep) do: [ :each |
+	self askAll: WSPSheep toDo: [ :each |
 		each stepAvoidingCrowds ].
-	(self @@? WSPWolf) do: [ :each | each step ]
+	self askAll: WSPWolf toDo: [ :each | each step ]
 ]
 
 { #category : 'control' }
@@ -307,9 +307,9 @@ WSPModel >> stepSheepWolvesGrass [
 	"All sheep act, then all wolves, each in a random order, then the grass grows"
 
 	<control>
-	(self @@? WSPSheep) do: [ :each | each stepEatingGrass ].
-	(self @@? WSPWolf) do: [ :each | each step ].
-	self cells do: [ :each | each step ]
+	self askAll: WSPSheep toDo: [ :each | each stepEatingGrass ].
+	self askAll: WSPWolf toDo: [ :each | each step ].
+	self askInOrder: self cells toDo: [ :each | each step ]
 ]
 
 { #category : 'parameters' }
