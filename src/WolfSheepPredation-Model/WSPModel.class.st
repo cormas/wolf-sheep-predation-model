@@ -309,7 +309,7 @@ WSPModel >> stepSheepWolvesGrass [
 	<control>
 	self askAll: WSPSheep toDo: [ :each | each stepEatingGrass ].
 	self askAll: WSPWolf toDo: [ :each | each step ].
-	self askInOrder: self cells toDo: [ :each | each step ]
+	self askAll: self cells toDo: [ :each | each step ]
 ]
 
 { #category : 'parameters' }
